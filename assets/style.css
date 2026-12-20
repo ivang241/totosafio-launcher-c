@@ -158,8 +158,19 @@ window {
     border-radius: 18px;
 }
 
+
+/* ---------- LOGO ANIMADO ---------- */
+
 .hero-logo {
     background-color: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.hero-logo.logo-glow {
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
 }
 
 .hero-title {
@@ -566,3 +577,57 @@ button.login-button:hover {
     font-weight: 700;
 }
 
+.avatar-image {
+    border-radius: 7px;
+}
+
+
+
+/* ---------- MICROSOFT: LOGOTIPO ORIGINAL ---------- */
+
+.microsoft-mark {
+    min-width: 16px;
+    min-height: 16px;
+    margin-right: 1px;
+}
+
+.ms-red {
+    background-color: #f25022;
+}
+
+.ms-green {
+    background-color: #7fba00;
+}
+
+.ms-blue {
+    background-color: #00a4ef;
+}
+
+.ms-yellow {
+    background-color: #ffb900;
+}
+
+/* Icono Microsoft original: azul */
+
+.microsoft-mark {
+    min-width: 16px;
+    min-height: 16px;
+}
+
+.windows-square {
+    background-color: #00a4ef;
+}
+
+button.login-button {
+    min-width: 250px;
+    min-height: 44px;
+    padding: 0 16px;
+}
+
+button.login-button > box {
+    min-height: 44px;
+}
+
+.windows-square {
+    background-color: #00a4ef;
+}

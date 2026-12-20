@@ -1,11 +1,17 @@
-
 #include <gtk/gtk.h>
+#include <math.h>
 
 #include "../../include/ui/window.h"
 #include "../../include/ui/header.h"
 #include "../../include/ui/user_card.h"
 #include "../../include/ui/effects.h"
 #include "../../include/ui/progress.h"
+
+static gboolean animate_logo(
+    GtkWidget *widget,
+    GdkFrameClock *frame_clock,
+    gpointer user_data
+);
 
 static void load_styles(void)
 {
@@ -51,6 +57,8 @@ void window_activate(GtkApplication *app, gpointer user_data)
     GtkWidget *version;
 
     load_styles();
+
+    
 
     /* Ventana */
 
@@ -102,6 +110,7 @@ void window_activate(GtkApplication *app, gpointer user_data)
     );
 
     gtk_widget_add_css_class(root, "app-root");
+
 
     gtk_widget_set_hexpand(root, TRUE);
     gtk_widget_set_vexpand(root, TRUE);
@@ -186,6 +195,13 @@ void window_activate(GtkApplication *app, gpointer user_data)
     gtk_widget_add_css_class(
         logo,
         "hero-logo"
+    );
+
+    gtk_widget_add_tick_callback(
+        logo,
+        animate_logo,
+        NULL,
+        NULL
     );
 
     /* Título */
@@ -302,4 +318,70 @@ void window_activate(GtkApplication *app, gpointer user_data)
     );
 
     gtk_window_present(GTK_WINDOW(window));
+}
+
+
+/* ---------- ANIMACIÓN DEL LOGO ---------- */
+
+
+static gint64 logo_animation_start = 0;
+
+static gboolean animate_logo(
+    GtkWidget *widget,
+    GdkFrameClock *frame_clock,
+    gpointer user_data
+)
+{
+    gint64 now = gdk_frame_clock_get_frame_time(frame_clock);
+
+    if (logo_animation_start == 0)
+        logo_animation_start = now;
+
+    double elapsed = (now - logo_animation_start) / 1000000.0;
+    double phase = fmod(elapsed, 7.0) / 7.0;
+
+    double opacity;
+    double glow_strength;
+
+    if (phase < 0.20)
+    {
+        opacity = 0.16;
+        glow_strength = 0.0;
+    }
+    else if (phase < 0.45)
+    {
+        double t = (phase - 0.20) / 0.25;
+        t = t * t * (3.0 - 2.0 * t);
+
+        opacity = 0.16 + 0.16 * t;
+        glow_strength = t;
+    }
+    else if (phase < 0.70)
+    {
+        opacity = 0.32;
+        glow_strength = 1.0;
+    }
+    else
+    {
+        double t = (phase - 0.70) / 0.30;
+        t = t * t * (3.0 - 2.0 * t);
+
+        opacity = 0.32 - 0.16 * t;
+        glow_strength = 1.0 - t;
+    }
+
+    gtk_widget_set_opacity(widget, opacity);
+
+    if (glow_strength > 0.5)
+    {
+        if (!gtk_widget_has_css_class(widget, "logo-glow"))
+            gtk_widget_add_css_class(widget, "logo-glow");
+    }
+    else
+    {
+        if (gtk_widget_has_css_class(widget, "logo-glow"))
+            gtk_widget_remove_css_class(widget, "logo-glow");
+    }
+
+    return G_SOURCE_CONTINUE;
 }
