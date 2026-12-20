@@ -25,6 +25,7 @@ add_executable(Totosafio
     src/ui/settings.c
     src/ui/console.c
     src/ui/effects.c
+    src/ui/progress.c
 )
 
 target_include_directories(Totosafio

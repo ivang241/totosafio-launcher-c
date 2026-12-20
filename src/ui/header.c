@@ -5,57 +5,26 @@
 #include "../../include/ui/settings.h"
 #include "../../include/ui/console.h"
 
+/* ---------- EVENTOS ---------- */
 
-/* =========================================
-   CONFIGURACION RAM
-========================================= */
-
-static void on_settings_clicked(
-    GtkButton *button,
-    gpointer user_data
-)
+static void on_settings_clicked(GtkButton *button, gpointer user_data)
 {
     settings_show(GTK_WINDOW(user_data));
 }
 
-
-/* =========================================
-   ABRIR CONSOLA
-========================================= */
-
-static void on_console_clicked(
-    GtkButton *button,
-    gpointer user_data
-)
+static void on_console_clicked(GtkButton *button, gpointer user_data)
 {
     console_show(GTK_WINDOW(user_data));
 }
 
-
-/* =========================================
-   ABRIR MENU CARPETAS
-========================================= */
-
-static void on_folder_clicked(
-    GtkButton *button,
-    gpointer user_data
-)
+static void on_folder_clicked(GtkButton *button, gpointer user_data)
 {
-    GtkWidget *popover = g_object_get_data(
-        G_OBJECT(button),
-        "folder-popover"
-    );
+    GtkWidget *popover =
+        g_object_get_data(G_OBJECT(button), "folder-popover");
 
     if (popover != NULL)
-    {
         gtk_popover_popup(GTK_POPOVER(popover));
-    }
 }
-
-
-/* =========================================
-   CERRAR DIALOGO
-========================================= */
 
 static void on_folder_dialog_response(
     GtkDialog *dialog,
@@ -66,20 +35,13 @@ static void on_folder_dialog_response(
     gtk_window_destroy(GTK_WINDOW(dialog));
 }
 
-
-/* =========================================
-   SELECCIONAR CARPETA
-========================================= */
-
 static void on_folder_item_clicked(
     GtkButton *button,
     gpointer user_data
 )
 {
-    const char *folder = g_object_get_data(
-        G_OBJECT(button),
-        "folder-name"
-    );
+    const char *folder =
+        g_object_get_data(G_OBJECT(button), "folder-name");
 
     GtkWidget *dialog = gtk_message_dialog_new(
         GTK_WINDOW(user_data),
@@ -90,44 +52,33 @@ static void on_folder_item_clicked(
         folder ? folder : ""
     );
 
+    gtk_window_present(GTK_WINDOW(dialog));
+
     g_signal_connect(
         dialog,
         "response",
         G_CALLBACK(on_folder_dialog_response),
         NULL
     );
-
-    gtk_window_present(GTK_WINDOW(dialog));
 }
 
+/* ---------- CREACIÓN DE BOTONES ---------- */
 
-/* =========================================
-   CREAR BOTON DE HERRAMIENTA
-========================================= */
-
-static GtkWidget *create_toolbar_button(
-    const char *text
+static GtkWidget *create_icon_button(
+    const char *icon_name,
+    const char *tooltip
 )
 {
-    GtkWidget *button = gtk_button_new_with_label(text);
+    GtkWidget *button =
+        gtk_button_new_from_icon_name(icon_name);
 
-    gtk_widget_add_css_class(
-        button,
-        "toolbar-button"
-    );
-
-    gtk_widget_set_valign(
-        button,
-        GTK_ALIGN_CENTER
-    );
+    gtk_widget_add_css_class(button, "toolbar-button");
+    gtk_widget_set_tooltip_text(button, tooltip);
 
     return button;
 }
 
-
-/* =========================================
-   CREAR ENCABEZADO
-========================================= */
+/* ---------- CREACIÓN DEL ENCABEZADO ---------- */
 
 GtkWidget *header_create(GtkWindow *parent)
 {
@@ -135,7 +86,6 @@ GtkWidget *header_create(GtkWindow *parent)
     GtkWidget *brand_box;
     GtkWidget *brand;
     GtkWidget *accent;
-
     GtkWidget *spacer;
     GtkWidget *right;
 
@@ -144,202 +94,12 @@ GtkWidget *header_create(GtkWindow *parent)
     GtkWidget *server_text;
 
     GtkWidget *toolbar;
-
     GtkWidget *folder_button;
-    GtkWidget *popover;
-    GtkWidget *folder_list;
-
     GtkWidget *ram_button;
     GtkWidget *console_button;
 
-
-    /* -------------------------------------
-       CONTENEDOR PRINCIPAL
-    ------------------------------------- */
-
-    header = gtk_box_new(
-        GTK_ORIENTATION_HORIZONTAL,
-        18
-    );
-
-    gtk_widget_add_css_class(
-        header,
-        "launcher-header"
-    );
-
-
-    /* -------------------------------------
-       MARCA
-    ------------------------------------- */
-
-    brand_box = gtk_box_new(
-        GTK_ORIENTATION_VERTICAL,
-        2
-    );
-
-    brand = gtk_label_new("TOTOSAFIO 2");
-
-    gtk_widget_add_css_class(
-        brand,
-        "brand-title"
-    );
-
-    gtk_widget_set_halign(
-        brand,
-        GTK_ALIGN_START
-    );
-
-    accent = gtk_box_new(
-        GTK_ORIENTATION_HORIZONTAL,
-        0
-    );
-
-    gtk_widget_add_css_class(
-        accent,
-        "brand-accent"
-    );
-
-    gtk_widget_set_halign(
-        accent,
-        GTK_ALIGN_START
-    );
-
-    gtk_box_append(GTK_BOX(brand_box), brand);
-    gtk_box_append(GTK_BOX(brand_box), accent);
-
-
-    /* -------------------------------------
-       ESPACIADOR
-    ------------------------------------- */
-
-    spacer = gtk_box_new(
-        GTK_ORIENTATION_HORIZONTAL,
-        0
-    );
-
-    gtk_widget_set_hexpand(
-        spacer,
-        TRUE
-    );
-
-
-    /* -------------------------------------
-       CONTROLES DERECHOS
-    ------------------------------------- */
-
-    right = gtk_box_new(
-        GTK_ORIENTATION_HORIZONTAL,
-        9
-    );
-
-    gtk_widget_add_css_class(
-        right,
-        "header-controls"
-    );
-
-    gtk_widget_set_valign(
-        right,
-        GTK_ALIGN_CENTER
-    );
-
-
-    /* -------------------------------------
-       TARJETA DEL SERVIDOR
-    ------------------------------------- */
-
-    server = gtk_box_new(
-        GTK_ORIENTATION_HORIZONTAL,
-        8
-    );
-
-    gtk_widget_add_css_class(
-        server,
-        "server-card"
-    );
-
-    gtk_widget_set_valign(
-        server,
-        GTK_ALIGN_CENTER
-    );
-
-    dot = gtk_label_new("●");
-
-    gtk_widget_add_css_class(
-        dot,
-        "status-dot"
-    );
-
-    server_text = gtk_label_new(
-        "Servidor: Comprobando..."
-    );
-
-    gtk_widget_add_css_class(
-        server_text,
-        "server-text"
-    );
-
-    gtk_box_append(GTK_BOX(server), dot);
-    gtk_box_append(GTK_BOX(server), server_text);
-
-
-    /* -------------------------------------
-       BARRA DE HERRAMIENTAS
-
-       IMPORTANTE:
-       NO agregar la clase GTK "toolbar".
-    ------------------------------------- */
-
-    toolbar = gtk_box_new(
-        GTK_ORIENTATION_HORIZONTAL,
-        7
-    );
-
-    gtk_widget_add_css_class(
-        toolbar,
-        "toolbar-container"
-    );
-
-    gtk_widget_add_css_class(
-        toolbar,
-        "launcher-toolbar"
-    );
-
-
-    /* -------------------------------------
-       BOTON CARPETAS
-    ------------------------------------- */
-
-    folder_button = create_toolbar_button(
-        "CARPETAS"
-    );
-
-    popover = gtk_popover_new();
-
-    gtk_widget_add_css_class(
-        popover,
-        "folder-popover"
-    );
-
-    gtk_widget_set_parent(
-        popover,
-        folder_button
-    );
-
-    g_object_set_data(
-        G_OBJECT(folder_button),
-        "folder-popover",
-        popover
-    );
-
-    folder_list = gtk_box_new(
-        GTK_ORIENTATION_VERTICAL,
-        3
-    );
-
-    gtk_widget_add_css_class(
-        folder_list,
-        "folder-list"
-    );
+    GtkWidget *popover;
+    GtkWidget *folder_list;
 
     const char *names[] = {
         "Carpeta principal",
@@ -348,16 +108,81 @@ GtkWidget *header_create(GtkWindow *parent)
         "Registros (.log)"
     };
 
+    /* Contenedor principal */
+
+    header = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 18);
+    gtk_widget_add_css_class(header, "launcher-header");
+
+    /* Marca */
+
+    brand_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
+
+    brand = gtk_label_new("TOTOSAFIO 2");
+    gtk_widget_add_css_class(brand, "brand-title");
+    gtk_widget_set_halign(brand, GTK_ALIGN_START);
+
+    accent = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_widget_add_css_class(accent, "brand-accent");
+    gtk_widget_set_halign(accent, GTK_ALIGN_START);
+
+    gtk_box_append(GTK_BOX(brand_box), brand);
+    gtk_box_append(GTK_BOX(brand_box), accent);
+
+    /* Espaciador */
+
+    spacer = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_widget_set_hexpand(spacer, TRUE);
+
+    /* Zona derecha */
+
+    right = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_widget_set_valign(right, GTK_ALIGN_CENTER);
+
+    /* Estado del servidor */
+
+    server = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_widget_add_css_class(server, "server-card");
+
+    dot = gtk_label_new("●");
+    gtk_widget_add_css_class(dot, "status-dot");
+
+    server_text = gtk_label_new("Servidor: Comprobando...");
+    gtk_widget_add_css_class(server_text, "server-text");
+
+    gtk_box_append(GTK_BOX(server), dot);
+    gtk_box_append(GTK_BOX(server), server_text);
+
+    /* Barra de herramientas */
+
+    toolbar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 7);
+    gtk_widget_add_css_class(toolbar, "toolbar-container");
+
+    /* Botón de carpetas */
+
+    folder_button = create_icon_button(
+        "folder-symbolic",
+        "Abrir menú de carpetas"
+    );
+
+    popover = gtk_popover_new();
+    gtk_widget_add_css_class(popover, "folder-popover");
+
+    gtk_widget_set_parent(popover, folder_button);
+
+    g_object_set_data(
+        G_OBJECT(folder_button),
+        "folder-popover",
+        popover
+    );
+
+    folder_list = gtk_box_new(GTK_ORIENTATION_VERTICAL, 3);
+    gtk_widget_add_css_class(folder_list, "folder-list");
+
     for (guint i = 0; i < G_N_ELEMENTS(names); i++)
     {
-        GtkWidget *item = gtk_button_new_with_label(
-            names[i]
-        );
+        GtkWidget *item = gtk_button_new_with_label(names[i]);
 
-        gtk_widget_add_css_class(
-            item,
-            "folder-item"
-        );
+        gtk_widget_add_css_class(item, "folder-item");
 
         g_object_set_data(
             G_OBJECT(item),
@@ -372,10 +197,7 @@ GtkWidget *header_create(GtkWindow *parent)
             parent
         );
 
-        gtk_box_append(
-            GTK_BOX(folder_list),
-            item
-        );
+        gtk_box_append(GTK_BOX(folder_list), item);
     }
 
     gtk_popover_set_child(
@@ -390,12 +212,12 @@ GtkWidget *header_create(GtkWindow *parent)
         parent
     );
 
+    /* Botón de configuración RAM */
 
-    /* -------------------------------------
-       BOTON RAM
-    ------------------------------------- */
-
-    ram_button = create_toolbar_button("RAM");
+    ram_button = create_icon_button(
+        "preferences-system-symbolic",
+        "Configuración de RAM"
+    );
 
     g_signal_connect(
         ram_button,
@@ -404,12 +226,12 @@ GtkWidget *header_create(GtkWindow *parent)
         parent
     );
 
+    /* Botón de consola */
 
-    /* -------------------------------------
-       BOTON CONSOLA
-    ------------------------------------- */
-
-    console_button = create_toolbar_button("CONSOLA");
+    console_button = create_icon_button(
+        "utilities-terminal-symbolic",
+        "Abrir consola"
+    );
 
     g_signal_connect(
         console_button,
@@ -418,60 +240,18 @@ GtkWidget *header_create(GtkWindow *parent)
         parent
     );
 
+    /* Ensamblado */
 
-    /* -------------------------------------
-       ENSAMBLAR BARRA
-    ------------------------------------- */
+    gtk_box_append(GTK_BOX(toolbar), folder_button);
+    gtk_box_append(GTK_BOX(toolbar), ram_button);
+    gtk_box_append(GTK_BOX(toolbar), console_button);
 
-    gtk_box_append(
-        GTK_BOX(toolbar),
-        folder_button
-    );
+    gtk_box_append(GTK_BOX(right), server);
+    gtk_box_append(GTK_BOX(right), toolbar);
 
-    gtk_box_append(
-        GTK_BOX(toolbar),
-        ram_button
-    );
-
-    gtk_box_append(
-        GTK_BOX(toolbar),
-        console_button
-    );
-
-
-    /* -------------------------------------
-       ENSAMBLAR CONTROLES
-    ------------------------------------- */
-
-    gtk_box_append(
-        GTK_BOX(right),
-        server
-    );
-
-    gtk_box_append(
-        GTK_BOX(right),
-        toolbar
-    );
-
-
-    /* -------------------------------------
-       ENSAMBLAR ENCABEZADO
-    ------------------------------------- */
-
-    gtk_box_append(
-        GTK_BOX(header),
-        brand_box
-    );
-
-    gtk_box_append(
-        GTK_BOX(header),
-        spacer
-    );
-
-    gtk_box_append(
-        GTK_BOX(header),
-        right
-    );
+    gtk_box_append(GTK_BOX(header), brand_box);
+    gtk_box_append(GTK_BOX(header), spacer);
+    gtk_box_append(GTK_BOX(header), right);
 
     return header;
 }

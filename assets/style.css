@@ -1,358 +1,568 @@
-/* Totosafio 2 — GTK 4 visual pass */
+
+/* =========================================================
+   TOTOSAFIO 2 - GTK 4
+   Tema visual del launcher
+   ========================================================= */
+
+/* ---------- PALETA Y CONFIGURACIÓN GENERAL ---------- */
+
 window {
-    background-color: #080a0f;
-    color: #f4f5f7;
+    background-color: #090b0f;
+    color: #ffffff;
     font-family: "Segoe UI", "Roboto", sans-serif;
 }
 
+
+/* ---------- FONDO TRANSLÚCIDO ---------- */
 
 .app-root {
     background-color: transparent;
     background-image: none;
 }
 
+.launcher-header {
+    background-color: transparent;
+    background-image: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.hero-section {
+    background-color: transparent;
+    background-image: none;
+}
+
+.bottom-section {
+    background-color: transparent;
+    background-image: none;
+}
+
+.logo-frame {
+    background-color: transparent;
+    background-image: none;
+}
+
+
+/* ---------- ENCABEZADO ---------- */
 
 .launcher-header {
     min-height: 58px;
-    padding: 0 0 13px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.055);
+    padding: 0 0 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
+
 .brand-title {
-    color: #f4f5f7;
+    color: #f5f5f5;
     font-size: 25px;
-    font-weight: 850;
-    letter-spacing: 1.6px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
+
 .brand-accent {
-    min-width: 28px;
-    min-height: 2px;
-    background: #e03131;
-    border-radius: 2px;
+    min-width: 48px;
+    min-height: 3px;
+    margin-top: 4px;
+    background-color: #e03131;
+    border-radius: 3px;
 }
+
+/* ---------- ESTADO DEL SERVIDOR ---------- */
+
 .server-card {
-    min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid rgba(255,255,255,0.09);
+    background-color: rgba(0, 0, 0, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 20px;
-    background-color: rgba(5,7,11,0.72);
+    padding: 9px 15px;
 }
-.status-dot { color: #8a929e; font-size: 10px; }
-.server-text { color: #b8c0ca; font-size: 12px; font-weight: 600; }
-.toolbar-button {
-    min-height: 40px;
-    min-width: 66px;
-    padding: 0 13px;
-    color: #dce1e7;
-    background-image: none;
-    background-color: rgba(255,255,255,0.055);
-    border: 1px solid rgba(255,255,255,0.11);
-    border-radius: 9px;
+
+.status-dot {
+    color: #2ed573;
     font-size: 10px;
-    font-weight: 750;
 }
+
+.server-text {
+    color: #dce0e5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------- BARRA DE HERRAMIENTAS ---------- */
+
+.toolbar-container {
+    padding: 3px;
+    border-radius: 11px;
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+.toolbar-button {
+    min-width: 43px;
+    min-height: 43px;
+    padding: 0 12px;
+    color: #e8e8e8;
+    background-color: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 180ms ease;
+}
+
 .toolbar-button:hover {
     color: #ffffff;
-    background-color: rgba(224,49,49,0.16);
-    border-color: rgba(224,49,49,0.48);
-}
-.folder-popover contents { background-color: #10131b; }
-.folder-list { padding: 6px; background-color: #10131b; }
-.folder-item {
-    min-height: 34px;
-    padding: 0 12px;
-    color: #c4cbd4;
-    background-image: none;
-    background-color: transparent;
-    border: 0;
-    border-radius: 6px;
-    text-align: left;
-}
-.folder-item:hover { color: white; background-color: rgba(224,49,49,0.15); }
-
-.hero-section { padding: 8px 0 4px 0; }
-.logo-frame {
-    background-image: radial-gradient(circle, rgba(224,49,49,0.12), rgba(224,49,49,0.025) 48%, transparent 72%);
-    border-radius: 50%;
-}
-.hero-logo { opacity: 0.96; }
-.hero-title {
-    color: #f4f5f7;
-    font-size: 25px;
-    font-weight: 850;
-    letter-spacing: 4px;
-}
-.hero-subtitle {
-    margin-top: 2px;
-    color: #ff4757;
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: 3px;
+    background-color: rgba(224, 49, 49, 0.20);
+    border-color: rgba(224, 49, 49, 0.65);
 }
 
-.bottom-section { padding-top: 3px; }
-.main-card {
-    min-height: 98px;
-    padding: 14px 22px;
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 15px;
-    background-image: linear-gradient(120deg, rgba(13,16,23,0.97), rgba(18,21,29,0.94));
-}
-.avatar-frame {
-    min-width: 58px;
-    min-height: 58px;
-    padding: 2px;
-    border: 2px solid #e03131;
-    border-radius: 11px;
-    background-color: #0a0c10;
-}
-.avatar-placeholder {
-    min-width: 50px;
-    min-height: 50px;
-    color: #f4f5f7;
-    background-image: linear-gradient(135deg, #344052, #151922);
-    border-radius: 6px;
-    font-size: 25px;
-    font-weight: 850;
-}
-.user-name { color: #ffffff; font-size: 18px; font-weight: 750; }
-.user-badge { color: #8f98a5; font-size: 12px; }
-.login-button {
-    min-height: 45px;
-    min-width: 190px;
-    padding: 0 16px;
-    color: #f4f5f7;
-    background-image: none;
-    background-color: rgba(255,255,255,0.055);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 650;
-}
-.login-button:hover { background-color: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.25); }
-.play-button {
-    min-height: 45px;
-    min-width: 105px;
-    padding: 0 22px;
-    color: #ffffff;
-    background-image: linear-gradient(135deg, #d83232, #a81f1f);
-    border: 1px solid #e03131;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 850;
-}
-.play-button:disabled { opacity: 0.42; }
-.status-message { color: #8f98a5; font-size: 12px; }
-
-.dialog-card, .console-dialog { background-color: #11151d; color: #f4f5f7; }
-.dialog-title { color: #ff6b6b; font-size: 19px; font-weight: 800; }
-.dialog-label { color: #cbd2dc; font-size: 13px; }
-.ram-dropdown { min-height: 40px; color: white; background-color: #080a0f; border: 1px solid #39404c; border-radius: 8px; }
-.dialog-primary-button {
-    min-height: 38px;
-    padding: 0 16px;
-    color: #ffffff;
-    background-image: linear-gradient(135deg, #c92a2a, #861b1b);
-    border: 0;
-    border-radius: 8px;
-    font-weight: 750;
-}
-.console-scroll { background-color: #080a0e; border: 1px solid #252b35; border-radius: 8px; }
-.console-text { padding: 12px; color: #a4b0be; font-family: "Consolas", monospace; font-size: 12px; }
-
-button { transition: 180ms ease; }
-
-
-
-
-/* =========================================
-   HEADER - GTK 4
-========================================= */
-
-.launcher-header {
-    background-color: transparent;
-    background-image: none;
-    border-bottom: 1px solid rgba(255,255,255,0.055);
+.toolbar-button:active {
+    background-color: #861b1b;
 }
 
-/* Contenedor propio, sin estilo GTK toolbar */
+/* ---------- MENÚ DE CARPETAS ---------- */
 
-.toolbar-container,
-.launcher-toolbar {
-    background-color: transparent;
-    background-image: none;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-}
-
-/* Botones */
-
-.launcher-toolbar button.toolbar-button {
-    background-color: #11151d;
-    background-image: none;
-    color: #a4b0be;
-    border: 1px solid #30343d;
-    border-radius: 9px;
-    min-height: 40px;
-    min-width: 66px;
-    padding: 0 13px;
-    box-shadow: none;
-}
-
-.launcher-toolbar button.toolbar-button label {
-    color: #a4b0be;
-    font-size: 10px;
-    font-weight: 750;
-}
-
-.launcher-toolbar button.toolbar-button:hover {
-    background-color: #202630;
-    border-color: #e03131;
-}
-
-.launcher-toolbar button.toolbar-button:active {
-    background-color: #292e38;
-}
-
-/* Servidor */
-
-.server-card {
-    background-color: rgba(5,7,11,0.85);
-    background-image: none;
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 20px;
-    min-height: 40px;
-    padding: 0 14px;
-}
-
-/* Menu de carpetas */
-
-.folder-popover contents {
-    background-color: #10131b;
-    border: 1px solid #30343d;
-    border-radius: 9px;
-}
-
-.folder-list {
-    background-color: #10131b;
+.folder-popover > contents {
+    background-color: #151922;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
     padding: 6px;
 }
 
+.folder-list {
+    min-width: 190px;
+    padding: 3px;
+}
+
 .folder-item {
-    color: #c4cbd4;
+    min-height: 36px;
+    padding: 0 10px;
+    color: #dce0e5;
     background-color: transparent;
-    background-image: none;
     border: none;
     border-radius: 6px;
-    min-height: 34px;
-    padding: 0 12px;
+    font-size: 12px;
+    text-align: left;
 }
 
 .folder-item:hover {
     color: #ffffff;
-    background-color: rgba(224,49,49,0.15);
+    background-color: rgba(224, 49, 49, 0.18);
 }
 
+/* ---------- SECCIÓN CENTRAL ---------- */
 
-/* =========================================
-   TARJETA DE USUARIO - AJUSTE VISUAL
-========================================= */
+.hero-section {
+    padding: 12px 0;
+}
+
+.logo-frame {
+    background-color: transparent;
+    border: none;
+    border-radius: 18px;
+}
+
+.hero-logo {
+    background-color: transparent;
+}
+
+.hero-title {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero-subtitle {
+    color: #ff6b6b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ---------- SECCIÓN INFERIOR ---------- */
+
+.bottom-section {
+    padding-top: 12px;
+}
+
+/* ---------- TARJETA DEL USUARIO ---------- */
 
 .main-card {
-    min-height: 82px;
-    padding: 12px 20px;
-
-    background-color: rgba(17, 21, 29, 0.96);
-    background-image: none;
-
-    border: 1px solid rgba(255,255,255,0.09);
+    min-height: 112px;
+    padding: 16px 24px;
+    background-color: rgba(15, 18, 25, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 14px;
 }
 
-/* PERFIL */
-
 .user-profile {
-    background-color: transparent;
-    background-image: none;
+    padding: 3px;
 }
 
-/* AVATAR */
-
 .avatar-frame {
-    min-width: 54px;
-    min-height: 54px;
-
-    padding: 2px;
-
-    background-color: #0a0c10;
+    min-width: 72px;
+    min-height: 72px;
+    background-color: #0d0f13;
     border: 2px solid #e03131;
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
 .avatar-placeholder {
-    min-width: 46px;
-    min-height: 46px;
-
-    color: #f4f5f7;
-
-    background-image: linear-gradient(
-        135deg,
-        #344052,
-        #151922
-    );
-
-    border-radius: 6px;
-
-    font-size: 23px;
-    font-weight: 850;
+    min-width: 68px;
+    min-height: 68px;
+    color: #ffffff;
+    background-color: #171b24;
+    border-radius: 9px;
+    font-size: 30px;
+    font-weight: 800;
 }
-
-/* INFORMACION */
 
 .user-name {
     color: #ffffff;
-    font-size: 16px;
-    font-weight: 750;
+    font-size: 20px;
+    font-weight: 800;
 }
 
 .user-badge {
-    color: #8f98a5;
-    font-size: 11px;
+    color: #a4b0be;
+    font-size: 12px;
+    font-weight: 500;
 }
-
-/* CONTROLES */
 
 .user-controls {
-    background-color: transparent;
-    background-image: none;
+    padding: 4px;
 }
 
-/* MICROSOFT */
+/* ---------- BOTÓN DE INICIO DE SESIÓN ---------- */
 
 .login-button {
-    min-height: 44px;
-    min-width: 170px;
-
-    padding: 0 16px;
-
-    color: #f4f5f7;
-    background-color: #1b2029;
-    background-image: none;
-
-    border: 1px solid #353b47;
+    min-height: 43px;
+    padding: 0 18px;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 9px;
-
-    font-size: 11px;
-    font-weight: 650;
-
-    box-shadow: none;
-}
-
-.login-button label {
-    color: #f4f5f7;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .login-button:hover {
-    background-color: #252c37;
-    border-color: #505969;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.30);
 }
+
+/* ---------- BOTÓN JUGAR ---------- */
+
+.play-button {
+    min-width: 145px;
+    min-height: 46px;
+    padding: 0 24px;
+    color: #ffffff;
+    background-image: linear-gradient(
+        135deg,
+        #d32f2f,
+        #a61f1f
+    );
+    border: 1px solid #e03131;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.play-button:hover {
+    background-image: linear-gradient(
+        135deg,
+        #f04444,
+        #c92a2a
+    );
+    border-color: #ff6b6b;
+}
+
+.play-button:active {
+    background-color: #861b1b;
+}
+
+.play-button:disabled {
+    color: rgba(255, 255, 255, 0.35);
+    background-color: #292d35;
+    background-image: none;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- BARRA DE PROGRESO ---------- */
+
+.progress-container {
+    padding: 12px 15px;
+    background-color: rgba(8, 10, 14, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+.progress-status {
+    color: #dce0e5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.progress-percentage {
+    color: #ff6b6b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.launcher-progress {
+    min-height: 9px;
+    background-color: #252a33;
+    border: none;
+    border-radius: 8px;
+}
+
+.launcher-progress trough {
+    min-height: 9px;
+    background-color: #252a33;
+    border: none;
+    border-radius: 8px;
+}
+
+.launcher-progress progress {
+    min-height: 9px;
+    background-image: linear-gradient(
+        90deg,
+        #861b1b,
+        #e03131,
+        #ff6b6b
+    );
+    border: none;
+    border-radius: 8px;
+}
+
+/* ---------- MENSAJES DE ESTADO ---------- */
+
+.status-message {
+    color: #a4b0be;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 4px;
+}
+
+/* ---------- CONSOLA Y DIÁLOGOS ---------- */
+
+dialog {
+    color: #ffffff;
+    background-color: #151922;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+}
+
+dialog .title {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+dialog label {
+    color: #dce0e5;
+}
+
+dialog button {
+    min-height: 34px;
+    padding: 0 14px;
+    color: #ffffff;
+    background-color: #252a33;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+}
+
+dialog button:hover {
+    background-color: #343b47;
+}
+
+/* ---------- AJUSTES DE RAM ---------- */
+
+.ram-option {
+    min-height: 38px;
+    padding: 0 12px;
+    color: #ffffff;
+    background-color: #202630;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 8px;
+}
+
+.ram-option:checked {
+    background-color: #861b1b;
+    border-color: #e03131;
+}
+
+/* ---------- SCROLLBARS ---------- */
+
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    min-width: 6px;
+    min-height: 6px;
+    background-color: rgba(255, 255, 255, 0.20);
+    border-radius: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: rgba(224, 49, 49, 0.65);
+}
+
+/* ---------- SELECCIÓN ---------- */
+
+selection {
+    color: #ffffff;
+    background-color: #861b1b;
+}
+
+
+/* ---------- CORRECCIÓN DE BOTONES GTK ---------- */
+
+button.toolbar-button,
+button.login-button {
+    color: #ffffff;
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+}
+
+button.toolbar-button label,
+button.login-button label {
+    color: #ffffff;
+}
+
+button.toolbar-button:hover,
+button.login-button:hover {
+    color: #ffffff;
+    background-image: none;
+    background-color: rgba(224, 49, 49, 0.20);
+    border-color: rgba(224, 49, 49, 0.65);
+}
+
+button.play-button {
+    color: #ffffff;
+    background-image: linear-gradient(135deg, #d32f2f, #a61f1f);
+    border: 1px solid #e03131;
+    box-shadow: none;
+}
+
+button.play-button:disabled {
+    color: rgba(255, 255, 255, 0.35);
+    background-image: none;
+    background-color: #292d35;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+
+/* ---------- ICONOS DE LA CABECERA ---------- */
+
+button.toolbar-button {
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+}
+
+button.toolbar-button image {
+    min-width: 19px;
+    min-height: 19px;
+    color: #ffffff;
+}
+
+button.toolbar-button:hover image {
+    color: #ff6b6b;
+}
+
+
+/* ---------- AJUSTE VISUAL DEL LOGO ---------- */
+
+.hero-logo {
+    opacity: 0.28;
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+
+.version-label {
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 10px;
+    font-weight: 600;
+    padding-right: 2px;
+}
+
+.status-message {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+}
+
+
+
+/* ---------- PERFIL ---------- */
+
+.main-card {
+    min-height: 98px;
+    padding: 15px 28px;
+    background-color: rgba(15, 18, 25, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 13px;
+}
+
+.avatar-frame {
+    min-width: 66px;
+    min-height: 66px;
+    padding: 3px;
+    background-color: #11151c;
+    border: 2px solid #e03131;
+    border-radius: 12px;
+}
+
+.avatar-placeholder {
+    min-width: 56px;
+    min-height: 56px;
+    color: #ffffff;
+    background-color: #1a202a;
+    border-radius: 7px;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.user-name {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.user-badge {
+    color: #a4b0be;
+    font-size: 11px;
+}
+
+.user-controls {
+    margin-left: 10px;
+}
+
+button.login-button {
+    min-height: 44px;
+    min-width: 250px;
+    padding: 0 16px;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9px;
+}
+
+button.login-button:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.microsoft-icon {
+    color: #00a4ef;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.login-label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
