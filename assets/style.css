@@ -1,0 +1,126 @@
+window {
+    background-color: #080a0f;
+    color: #f4f5f7;
+}
+
+.main-container {
+    padding: 30px 38px;
+    background-color: #080a0f;
+}
+
+.brand-title {
+    font-size: 25px;
+    font-weight: 900;
+    color: #f4f5f7;
+    letter-spacing: 2px;
+}
+
+.server-status {
+    background-color: #11151d;
+    border: 1px solid #30343d;
+    border-radius: 20px;
+    padding: 10px 17px;
+    color: #a4b0be;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-title {
+    font-size: 27px;
+    font-weight: 900;
+    color: #f4f5f7;
+    letter-spacing: 4px;
+}
+
+.hero-subtitle {
+    font-size: 12px;
+    font-weight: 800;
+    color: #ff4757;
+    letter-spacing: 3px;
+}
+
+.user-card {
+    background-color: #11151d;
+    border: 1px solid #292e38;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.user-name {
+    font-size: 19px;
+    font-weight: 800;
+    color: #f4f5f7;
+}
+
+.muted {
+    color: #8f98a5;
+    font-size: 12px;
+}
+
+.action-button {
+    background-color: #1b202a;
+    color: #ffffff;
+    border: 1px solid #383f4b;
+    border-radius: 9px;
+    padding: 13px 20px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.action-button:hover {
+    background-color: #292f3b;
+    border-color: #505866;
+}
+
+.play-button {
+    background-color: #c92a2a;
+    background-image: none;
+    color: #ffffff;
+    border: 1px solid #e03131;
+    border-radius: 9px;
+    padding: 13px 32px;
+    font-weight: 900;
+    box-shadow: none;
+}
+
+.play-button:hover {
+    background-color: #e03131;
+    border-color: #ff4757;
+}
+
+button.action-button,
+button.play-button {
+    color: #ffffff;
+    background-image: none;
+}
+
+button.action-button label,
+button.play-button label {
+    color: #ffffff;
+}
+
+button.play-button {
+    background-color: #c92a2a;
+}
+
+button.action-button {
+    background-color: #1b202a;
+}
+
+.toolbar-button {
+    background-color: #11151d;
+    background-image: none;
+    color: #a4b0be;
+    border: 1px solid #292e38;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 10px;
+    font-weight: bold;
+    box-shadow: none;
+}
+
+.toolbar-button:hover {
+    background-color: #252a34;
+    color: #ffffff;
+    border-color: #e03131;
+}

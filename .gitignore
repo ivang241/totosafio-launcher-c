@@ -1,0 +1,29 @@
+# Compilación
+build/
+cmake-build-*/
+out/
+
+# Archivos compilados
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.lib
+*.pdb
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Visual Studio Code (configuración local)
+.vscode/
+
+# Archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
