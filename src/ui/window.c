@@ -4,6 +4,8 @@
 #include "../../include/ui/window.h"
 #include "../../include/ui/header.h"
 #include "../../include/ui/user_card.h"
+#include "../../include/ui/effects.h"
+
 
 /* =========================================
    CARGAR ESTILOS
@@ -37,7 +39,7 @@ static void load_styles(void)
 
 
 /* =========================================
-   ACTIVAR VENTANA
+   CONSTRUIR VENTANA
 ========================================= */
 
 void window_activate(
@@ -46,22 +48,36 @@ void window_activate(
 )
 {
     GtkWidget *window;
-    GtkWidget *main_box;
-    GtkWidget *header;
-    GtkWidget *hero;
-    GtkWidget *logo;
-    GtkWidget *hero_title;
-    GtkWidget *hero_subtitle;
-    GtkWidget *user_card;
-    GtkWidget *status_label;
+    GtkWidget *overlay;
 
-    /* VENTANA */
+    GtkWidget *effects;
+    GtkWidget *root;
+
+    GtkWidget *header;
+    GtkWidget *center;
+
+    GtkWidget *logo_frame;
+    GtkWidget *logo;
+
+    GtkWidget *title;
+    GtkWidget *subtitle;
+
+    GtkWidget *bottom;
+    GtkWidget *user_card;
+    GtkWidget *status;
+
+
+    /* -------------------------------------
+       VENTANA
+    ------------------------------------- */
+
+    load_styles();
 
     window = gtk_application_window_new(app);
 
     gtk_window_set_title(
         GTK_WINDOW(window),
-        "Totosafio"
+        "Totosafio 2"
     );
 
     gtk_window_set_default_size(
@@ -75,56 +91,137 @@ void window_activate(
         TRUE
     );
 
-    load_styles();
 
+    /* -------------------------------------
+       OVERLAY PRINCIPAL
+    ------------------------------------- */
 
-    /* CONTENEDOR PRINCIPAL */
+    overlay = gtk_overlay_new();
 
-    main_box = gtk_box_new(
-        GTK_ORIENTATION_VERTICAL,
-        20
-    );
-
-    gtk_widget_add_css_class(
-        main_box,
-        "main-container"
-    );
+    gtk_widget_set_hexpand(overlay, TRUE);
+    gtk_widget_set_vexpand(overlay, TRUE);
 
     gtk_window_set_child(
         GTK_WINDOW(window),
-        main_box
+        overlay
     );
 
 
-    /* ENCABEZADO */
+    /* -------------------------------------
+       FONDO ANIMADO
+    ------------------------------------- */
+
+    effects = effects_create();
+
+    gtk_overlay_set_child(
+        GTK_OVERLAY(overlay),
+        effects
+    );
+
+
+    /* -------------------------------------
+       CONTENEDOR DE INTERFAZ
+    ------------------------------------- */
+
+    root = gtk_box_new(
+        GTK_ORIENTATION_VERTICAL,
+        0
+    );
+
+    gtk_widget_add_css_class(
+        root,
+        "app-root"
+    );
+
+    gtk_widget_set_hexpand(root, TRUE);
+    gtk_widget_set_vexpand(root, TRUE);
+
+    gtk_widget_set_margin_top(root, 26);
+    gtk_widget_set_margin_bottom(root, 24);
+    gtk_widget_set_margin_start(root, 38);
+    gtk_widget_set_margin_end(root, 38);
+
+    gtk_overlay_add_overlay(
+        GTK_OVERLAY(overlay),
+        root
+    );
+
+    gtk_overlay_set_measure_overlay(
+        GTK_OVERLAY(overlay),
+        root,
+        FALSE
+    );
+
+
+    /* -------------------------------------
+       ENCABEZADO
+    ------------------------------------- */
 
     header = header_create(
         GTK_WINDOW(window)
     );
 
     gtk_box_append(
-        GTK_BOX(main_box),
+        GTK_BOX(root),
         header
     );
 
 
-    /* ZONA CENTRAL */
+    /* -------------------------------------
+       ZONA CENTRAL
+    ------------------------------------- */
 
-    hero = gtk_box_new(
+    center = gtk_box_new(
         GTK_ORIENTATION_VERTICAL,
-        12
+        7
     );
 
-    gtk_widget_set_hexpand(hero, TRUE);
-    gtk_widget_set_vexpand(hero, TRUE);
+    gtk_widget_add_css_class(
+        center,
+        "hero-section"
+    );
+
+    gtk_widget_set_hexpand(center, TRUE);
+    gtk_widget_set_vexpand(center, TRUE);
 
     gtk_widget_set_halign(
-        hero,
+        center,
         GTK_ALIGN_CENTER
     );
 
     gtk_widget_set_valign(
-        hero,
+        center,
+        GTK_ALIGN_CENTER
+    );
+
+
+    /* -------------------------------------
+       MARCO DEL LOGO
+    ------------------------------------- */
+
+    logo_frame = gtk_box_new(
+        GTK_ORIENTATION_VERTICAL,
+        0
+    );
+
+    gtk_widget_add_css_class(
+        logo_frame,
+        "logo-frame"
+    );
+
+    gtk_widget_set_size_request(
+        logo_frame,
+        330,
+        270
+    );
+
+    gtk_widget_set_halign(
+        logo_frame,
+        GTK_ALIGN_CENTER
+    );
+
+    gtk_widget_set_valign(
+        logo_frame,
         GTK_ALIGN_CENTER
     );
 
@@ -135,10 +232,9 @@ void window_activate(
         "assets/logoTotosafio2.png"
     );
 
-    gtk_widget_set_size_request(
-        logo,
-        330,
-        330
+    gtk_picture_set_content_fit(
+        GTK_PICTURE(logo),
+        GTK_CONTENT_FIT_CONTAIN
     );
 
     gtk_picture_set_can_shrink(
@@ -146,43 +242,78 @@ void window_activate(
         TRUE
     );
 
-    gtk_widget_set_halign(
+    gtk_widget_set_size_request(
         logo,
-        GTK_ALIGN_CENTER
-    );
-
-
-    /* TITULO */
-
-    hero_title = gtk_label_new(
-        "TOTOSAFIO"
+        310,
+        245
     );
 
     gtk_widget_add_css_class(
-        hero_title,
-        "hero-title"
+        logo,
+        "hero-logo"
+    );
+
+    gtk_box_append(
+        GTK_BOX(logo_frame),
+        logo
     );
 
 
-    /* SUBTITULO */
+    /* -------------------------------------
+       TITULO Y SUBTITULO
+    ------------------------------------- */
 
-    hero_subtitle = gtk_label_new(
+    title = gtk_label_new(
+        "TOTOSAFIO 2"
+    );
+
+    gtk_widget_add_css_class(
+        title,
+        "hero-title"
+    );
+
+    subtitle = gtk_label_new(
         "LAUNCHER OFICIAL"
     );
 
     gtk_widget_add_css_class(
-        hero_subtitle,
+        subtitle,
         "hero-subtitle"
     );
 
-
-    gtk_box_append(GTK_BOX(hero), logo);
-    gtk_box_append(GTK_BOX(hero), hero_title);
-    gtk_box_append(GTK_BOX(hero), hero_subtitle);
+    gtk_box_append(
+        GTK_BOX(center),
+        logo_frame
+    );
 
     gtk_box_append(
-        GTK_BOX(main_box),
-        hero
+        GTK_BOX(center),
+        title
+    );
+
+    gtk_box_append(
+        GTK_BOX(center),
+        subtitle
+    );
+
+    gtk_box_append(
+        GTK_BOX(root),
+        center
+    );
+
+
+    /* -------------------------------------
+       ZONA INFERIOR
+    ------------------------------------- */
+
+    bottom = gtk_box_new(
+        GTK_ORIENTATION_VERTICAL,
+        11
+    );
+
+    gtk_widget_add_css_class(
+        bottom,
+        "bottom-section"
     );
 
 
@@ -191,34 +322,41 @@ void window_activate(
     user_card = user_card_create();
 
     gtk_box_append(
-        GTK_BOX(main_box),
+        GTK_BOX(bottom),
         user_card
     );
 
 
     /* ESTADO */
 
-    status_label = gtk_label_new(
+    status = gtk_label_new(
         "Totosafio esta listo"
     );
 
     gtk_widget_add_css_class(
-        status_label,
-        "muted"
+        status,
+        "status-message"
     );
 
     gtk_widget_set_halign(
-        status_label,
+        status,
         GTK_ALIGN_START
     );
 
     gtk_box_append(
-        GTK_BOX(main_box),
-        status_label
+        GTK_BOX(bottom),
+        status
+    );
+
+    gtk_box_append(
+        GTK_BOX(root),
+        bottom
     );
 
 
-    /* MOSTRAR */
+    /* -------------------------------------
+       MOSTRAR
+    ------------------------------------- */
 
     gtk_window_present(
         GTK_WINDOW(window)

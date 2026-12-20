@@ -1,4 +1,3 @@
-
 #ifndef TOTOSAFIO_USER_CARD_H
 #define TOTOSAFIO_USER_CARD_H
 

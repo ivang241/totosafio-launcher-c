@@ -1,4 +1,3 @@
-
 #ifndef TOTOSAFIO_SETTINGS_H
 #define TOTOSAFIO_SETTINGS_H
 

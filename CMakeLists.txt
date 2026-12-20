@@ -24,6 +24,7 @@ add_executable(Totosafio
     src/ui/user_card.c
     src/ui/settings.c
     src/ui/console.c
+    src/ui/effects.c
 )
 
 target_include_directories(Totosafio

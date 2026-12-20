@@ -1,4 +1,3 @@
-
 #ifndef TOTOSAFIO_CONSOLE_H
 #define TOTOSAFIO_CONSOLE_H
 

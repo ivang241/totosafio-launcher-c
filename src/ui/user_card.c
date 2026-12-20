@@ -1,192 +1,255 @@
-
 #include <gtk/gtk.h>
 
 #include "../../include/ui/user_card.h"
 
-/* =========================================
-   INICIO DE SESION
-========================================= */
-
-static void on_login_clicked(
-    GtkButton *button,
-    gpointer user_data
-)
-{
-    GtkLabel *status = GTK_LABEL(user_data);
-
-    gtk_label_set_text(
-        status,
-        "Autenticacion Microsoft pendiente."
-    );
-}
-
 
 /* =========================================
-   LANZAR MINECRAFT
-========================================= */
-
-static void on_play_clicked(
-    GtkButton *button,
-    gpointer user_data
-)
-{
-    GtkLabel *status = GTK_LABEL(user_data);
-
-    gtk_label_set_text(
-        status,
-        "Sistema de lanzamiento pendiente."
-    );
-}
-
-
-/* =========================================
-   CREAR TARJETA
+   CREAR TARJETA DE USUARIO
 ========================================= */
 
 GtkWidget *user_card_create(void)
 {
     GtkWidget *card;
-    GtkWidget *user_info;
-    GtkWidget *user_name;
-    GtkWidget *user_description;
+    GtkWidget *profile;
+
+    GtkWidget *avatar_frame;
+    GtkWidget *avatar;
+
+    GtkWidget *details;
+    GtkWidget *name;
+    GtkWidget *badge;
 
     GtkWidget *controls;
-    GtkWidget *login_button;
-    GtkWidget *play_button;
+    GtkWidget *login;
 
-    GtkWidget *status_label;
-    GtkWidget *container;
 
-    container = gtk_box_new(
-        GTK_ORIENTATION_VERTICAL,
-        8
-    );
+    /* -------------------------------------
+       TARJETA PRINCIPAL
+    ------------------------------------- */
 
     card = gtk_box_new(
         GTK_ORIENTATION_HORIZONTAL,
-        20
+        18
     );
 
     gtk_widget_add_css_class(
         card,
-        "user-card"
-    );
-
-    gtk_widget_set_hexpand(card, TRUE);
-
-
-    /* INFORMACION */
-
-    user_info = gtk_box_new(
-        GTK_ORIENTATION_VERTICAL,
-        5
+        "main-card"
     );
 
     gtk_widget_set_hexpand(
-        user_info,
+        card,
         TRUE
     );
 
-    user_name = gtk_label_new(
+    gtk_widget_set_valign(
+        card,
+        GTK_ALIGN_CENTER
+    );
+
+
+    /* -------------------------------------
+       PERFIL
+    ------------------------------------- */
+
+    profile = gtk_box_new(
+        GTK_ORIENTATION_HORIZONTAL,
+        14
+    );
+
+    gtk_widget_add_css_class(
+        profile,
+        "user-profile"
+    );
+
+    gtk_widget_set_hexpand(
+        profile,
+        TRUE
+    );
+
+    gtk_widget_set_valign(
+        profile,
+        GTK_ALIGN_CENTER
+    );
+
+
+    /* -------------------------------------
+       AVATAR TEMPORAL
+    ------------------------------------- */
+
+    avatar_frame = gtk_box_new(
+        GTK_ORIENTATION_VERTICAL,
+        0
+    );
+
+    gtk_widget_add_css_class(
+        avatar_frame,
+        "avatar-frame"
+    );
+
+    gtk_widget_set_halign(
+        avatar_frame,
+        GTK_ALIGN_START
+    );
+
+    gtk_widget_set_valign(
+        avatar_frame,
+        GTK_ALIGN_CENTER
+    );
+
+    avatar = gtk_label_new("M");
+
+    gtk_widget_add_css_class(
+        avatar,
+        "avatar-placeholder"
+    );
+
+    gtk_widget_set_halign(
+        avatar,
+        GTK_ALIGN_CENTER
+    );
+
+    gtk_widget_set_valign(
+        avatar,
+        GTK_ALIGN_CENTER
+    );
+
+    gtk_box_append(
+        GTK_BOX(avatar_frame),
+        avatar
+    );
+
+
+    /* -------------------------------------
+       INFORMACION DE CUENTA
+    ------------------------------------- */
+
+    details = gtk_box_new(
+        GTK_ORIENTATION_VERTICAL,
+        4
+    );
+
+    gtk_widget_set_valign(
+        details,
+        GTK_ALIGN_CENTER
+    );
+
+    name = gtk_label_new(
         "Sin cuenta"
     );
 
     gtk_widget_add_css_class(
-        user_name,
+        name,
         "user-name"
     );
 
     gtk_widget_set_halign(
-        user_name,
+        name,
         GTK_ALIGN_START
     );
 
-    user_description = gtk_label_new(
+    badge = gtk_label_new(
         "Cuenta de Minecraft"
     );
 
     gtk_widget_add_css_class(
-        user_description,
-        "muted"
+        badge,
+        "user-badge"
     );
 
     gtk_widget_set_halign(
-        user_description,
+        badge,
         GTK_ALIGN_START
     );
 
-    gtk_box_append(GTK_BOX(user_info), user_name);
-    gtk_box_append(GTK_BOX(user_info), user_description);
+    gtk_box_append(
+        GTK_BOX(details),
+        name
+    );
+
+    gtk_box_append(
+        GTK_BOX(details),
+        badge
+    );
 
 
-    /* BOTONES */
+    /* -------------------------------------
+       UNIR PERFIL
+    ------------------------------------- */
+
+    gtk_box_append(
+        GTK_BOX(profile),
+        avatar_frame
+    );
+
+    gtk_box_append(
+        GTK_BOX(profile),
+        details
+    );
+
+
+    /* -------------------------------------
+       CONTROLES
+    ------------------------------------- */
 
     controls = gtk_box_new(
         GTK_ORIENTATION_HORIZONTAL,
         10
     );
 
-    login_button = gtk_button_new_with_label(
-        "Iniciar sesion Microsoft"
+    gtk_widget_add_css_class(
+        controls,
+        "user-controls"
+    );
+
+    gtk_widget_set_valign(
+        controls,
+        GTK_ALIGN_CENTER
+    );
+
+
+    /* -------------------------------------
+       BOTON MICROSOFT
+    ------------------------------------- */
+
+    login = gtk_button_new_with_label(
+        "Iniciar sesión Microsoft"
     );
 
     gtk_widget_add_css_class(
-        login_button,
-        "action-button"
+        login,
+        "login-button"
     );
 
-    play_button = gtk_button_new_with_label(
-        "JUGAR"
+    gtk_widget_set_valign(
+        login,
+        GTK_ALIGN_CENTER
     );
 
-    gtk_widget_add_css_class(
-        play_button,
-        "play-button"
-    );
-
-
-    /* ESTADO DE LA APLICACION */
-
-    status_label = gtk_label_new(
-        "Totosafio esta listo"
-    );
-
-    gtk_widget_add_css_class(
-        status_label,
-        "muted"
-    );
-
-    gtk_widget_set_halign(
-        status_label,
-        GTK_ALIGN_START
+    gtk_widget_set_tooltip_text(
+        login,
+        "Iniciar sesión con una cuenta Microsoft"
     );
 
 
-    /* EVENTOS */
+    /* -------------------------------------
+       ENSAMBLAR TARJETA
+    ------------------------------------- */
 
-    g_signal_connect(
-        login_button,
-        "clicked",
-        G_CALLBACK(on_login_clicked),
-        status_label
+    gtk_box_append(
+        GTK_BOX(controls),
+        login
     );
 
-    g_signal_connect(
-        play_button,
-        "clicked",
-        G_CALLBACK(on_play_clicked),
-        status_label
+    gtk_box_append(
+        GTK_BOX(card),
+        profile
     );
 
+    gtk_box_append(
+        GTK_BOX(card),
+        controls
+    );
 
-    gtk_box_append(GTK_BOX(controls), login_button);
-    gtk_box_append(GTK_BOX(controls), play_button);
-
-    gtk_box_append(GTK_BOX(card), user_info);
-    gtk_box_append(GTK_BOX(card), controls);
-
-    gtk_box_append(GTK_BOX(container), card);
-    gtk_box_append(GTK_BOX(container), status_label);
-
-    return container;
+    return card;
 }
