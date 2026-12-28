@@ -101,8 +101,6 @@ GtkWidget *user_card_create(void)
 
     gtk_widget_set_halign(login_content, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(login_content, GTK_ALIGN_CENTER);
-    gtk_widget_set_hexpand(login_content, TRUE);
-    gtk_widget_set_vexpand(login_content, TRUE);
 
     /* Icono Microsoft */
 
@@ -115,6 +113,13 @@ GtkWidget *user_card_create(void)
     gtk_widget_set_halign(microsoft_icon, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(microsoft_icon, GTK_ALIGN_CENTER);
 
+    const char *windows_colors[] = {
+        "ms-red",
+        "ms-green",
+        "ms-blue",
+        "ms-yellow"
+    };
+
     for (int i = 0; i < 4; i++)
     {
         GtkWidget *square = gtk_box_new(
@@ -123,7 +128,9 @@ GtkWidget *user_card_create(void)
         );
 
         gtk_widget_set_size_request(square, 7, 7);
+
         gtk_widget_add_css_class(square, "windows-square");
+        gtk_widget_add_css_class(square, windows_colors[i]);
 
         gtk_grid_attach(
             GTK_GRID(microsoft_icon),
